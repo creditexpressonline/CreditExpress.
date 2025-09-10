@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>application</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreditantrag - CreditExpress</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1 onclick="goToPage('index.html')">CreditExpress</h1>
+                </div>
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">Startseite</a>
+                    <a href="#" class="nav-link">Unsere Angebote</a>
+                    <a href="#" class="nav-link">Über uns</a>
+                    <button onclick="sendEmail('contact')" class="nav-link">Kontakt</button>
+                    <button onclick="sendEmail('support')" class="btn btn-primary">Support</button>
+                </nav>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+        <a href="index.html" class="mobile-nav-link">Startseite</a>
+        <a href="#" class="mobile-nav-link">Unsere Angebote</a>
+        <a href="#" class="mobile-nav-link">Über uns</a>
+        <button onclick="sendEmail('contact')" class="mobile-nav-link">Kontakt</button>
+        <button onclick="sendEmail('support')" class="btn btn-primary">Support</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="application-form-container">
+        <div class="container">
+            <div class="calculator-card">
+                <h2>Persönliche Informationen</h2>
+                
+                <!-- Step Indicator -->
+                <div class="step-indicator">
+                    <div class="step step-completed">1</div>
+                    <div class="step-line step-line-active"></div>
+                    <div class="step step-completed">2</div>
+                    <div class="step-line step-line-active"></div>
+                    <div class="step step-active">3</div>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <p style="color: var(--muted-foreground);">Vervollständigen Sie Ihren Kreditantrag</p>
+                </div>
+
+                <form id="applicationForm">
+                    <!-- Personal Information -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="civility">Anrede *</label>
+                            <select id="civility" required>
+                                <option value="">Auswählen</option>
+                                <option value="M">Herr</option>
+                                <option value="Mme">Frau</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="firstName">Vorname *</label>
+                            <input type="text" id="firstName" placeholder="Ihr Vorname" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">Nachname *</label>
+                            <input type="text" id="lastName" placeholder="Ihr Nachname" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthDate">Geburtsdatum *</label>
+                            <input type="date" id="birthDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" placeholder="ihre@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Telefon *</label>
+                            <input type="tel" id="phone" placeholder="0123 456789" required>
+                        </div>
+                    </div>
+
+                    <!-- Address Information -->
+                    <div class="form-group">
+                        <label for="address">Adresse *</label>
+                        <input type="text" id="address" placeholder="Ihre vollständige Adresse" required>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="postalCode">Postleitzahl *</label>
+                            <input type="text" id="postalCode" placeholder="12345" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">Stadt *</label>
+                            <input type="text" id="city" placeholder="Ihre Stadt" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profession">Beruf *</label>
+                            <input type="text" id="profession" placeholder="Ihr Beruf" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyIncome">Monatliches Einkommen *</label>
+                            <input type="number" id="monthlyIncome" placeholder="2500" required>
+                        </div>
+                    </div>
+
+                    <!-- Banking Information -->
+                    <h3 class="form-section-title">Bankinformationen</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="iban">IBAN *</label>
+                            <input type="text" id="iban" placeholder="DE89 3704 0044 0532 0130 00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bic">BIC *</label>
+                            <input type="text" id="bic" placeholder="COBADEFFXXX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accountHolder">Kontoinhaber *</label>
+                            <input type="text" id="accountHolder" placeholder="Name des Kontoinhabers" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bankName">Bankname *</label>
+                            <input type="text" id="bankName" placeholder="Name Ihrer Bank" required>
+                        </div>
+                    </div>
+
+                    <!-- Document Upload -->
+                    <h3 class="form-section-title">Belege</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label for="idCard">Personalausweis oder Reisepass *</label>
+                            <input type="file" id="idCard" accept="image/*" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="selfie">Selfie-Foto mit Ausweis in der Hand *</label>
+                            <input type="file" id="selfie" accept="image/*" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="proofOfAddress">Wohnsitznachweis *</label>
+                            <input type="file" id="proofOfAddress" accept="image/*" required>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <label for="acceptTerms">
+                            Ich akzeptiere die Allgemeinen Geschäftsbedingungen und die Datenschutzrichtlinie *
+                        </label>
+                    </div>
+
+                    <div class="form-actions-grid">
+                        <button type="button" onclick="goToPage('guarantee.html')" class="btn btn-secondary">
+                            Zurück
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i>
+                            Antrag einreichen
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>CreditExpress</h3>
+                    <p>Ihr vertrauenswürdiger Partner für alle Ihre Finanzierungsprojekte.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Dienstleistungen</h4>
+                    <ul>
+                        <li><a href="#">Privatkredit</a></li>
+                        <li><a href="#">Autokredit</a></li>
+                        <li><a href="#">Renovierung</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><button onclick="sendEmail('support')">Hilfezentrum</button></li>
+                        <li><button onclick="sendEmail('contact')">Kontaktieren Sie uns</button></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-clock"></i> Mo-Fr 9-18 Uhr</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 CreditExpress. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize application form
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApplicationForm();
+        });
+    </script>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
